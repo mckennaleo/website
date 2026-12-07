@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -40,68 +39,70 @@ export default function ContactPage() {
     }
   };
 
-  const inputClass = "w-full px-4 py-3 border border-gray-300 bg-white text-sm focus:outline-none focus:border-navy transition";
+  // Same type system as the other pages: italic serif labels, body-size text, 15px minimum, no capitals.
+  const inputClass =
+    "w-full bg-transparent border-0 border-b border-accent/30 px-0 py-2 text-[clamp(1.05rem,1.3vw,1.25rem)] text-accent placeholder:text-accent/40 focus:outline-none focus:border-accent transition-colors";
+  const labelClass = "block text-[15px] opacity-60";
+  const bodyText = "text-[clamp(1.15rem,1.6vw,1.5rem)] leading-[1.3] tracking-[-0.01em]";
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-16">
-      <Link href="/" className="text-gray-500 hover:text-navy text-xs tracking-widest uppercase transition mb-10 inline-block">
-        ← {t.nav.home}
-      </Link>
+    <div className="px-gutter pt-8 md:pt-16 pb-24">
+      <h1 className="label text-3xl mb-12">{c.title}</h1>
 
-      <h1 className="font-serif text-4xl font-bold text-navy mb-10">{c.title}</h1>
+      <div className="grid md:grid-cols-5 gap-[4vw]">
+        {/* Contact details */}
+        <div className="md:col-span-2">
+          <h2 className="label text-2xl mb-8">{c.infoTitle}</h2>
 
-      <div className="grid md:grid-cols-2 gap-16">
-        {/* Contact info */}
-        <div>
-          <h2 className="text-xs tracking-widest uppercase text-gray-400 mb-6">{c.infoTitle}</h2>
-
-          <div className="space-y-6 text-sm">
+          <dl className="space-y-6">
             <div>
-              <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">{c.email}</p>
-              <a href="mailto:mckenna.leo@gmail.com" className="text-navy hover:text-gold transition">
-                mckenna.leo@gmail.com
-              </a>
+              <dt className={labelClass}>{c.email}</dt>
+              <dd className={bodyText}>
+                <a href="mailto:mckenna.leo@gmail.com" className="hover:opacity-60 transition-opacity">
+                  mckenna.leo@gmail.com
+                </a>
+              </dd>
             </div>
             <div>
-              <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">{c.phone}</p>
-              <a href="tel:+33688715867" className="text-navy hover:text-gold transition">
-                +33 06 88 71 58 67
-              </a>
+              <dt className={labelClass}>{c.phone}</dt>
+              <dd className={bodyText}>
+                <a href="tel:+33688715867" className="hover:opacity-60 transition-opacity">
+                  +33 6 88 71 58 67
+                </a>
+              </dd>
             </div>
             <div>
-              <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">{c.address}</p>
-              <p className="text-gray-700">Paris, France</p>
+              <dt className={labelClass}>{c.address}</dt>
+              <dd className={bodyText}>Paris, France</dd>
             </div>
-          </div>
+          </dl>
 
-          <p className="text-gray-500 text-sm mt-8 leading-relaxed">{c.bookingNote}</p>
+          <p className="text-[15px] leading-relaxed mt-10 max-w-[28rem]">{c.bookingNote}</p>
         </div>
 
         {/* Form */}
-        <div>
-          <h2 className="text-xs tracking-widest uppercase text-gray-400 mb-6">{c.formTitle}</h2>
+        <div className="md:col-span-3 max-w-[46rem]">
+          <h2 className="label text-2xl mb-8">{c.formTitle}</h2>
 
           {submitted && (
-            <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-800 text-sm">
-              {c.success}
-            </div>
+            <p className="mb-8 px-5 py-4 bg-band text-[15px]">{c.success}</p>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-8">
             <div>
-              <label className="block text-xs uppercase tracking-wide text-gray-500 mb-2">{c.nameLabel}</label>
+              <label className={labelClass}>{c.nameLabel}</label>
               <input type="text" name="name" value={formData.name} onChange={handleChange} required className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wide text-gray-500 mb-2">{c.emailLabel}</label>
+              <label className={labelClass}>{c.emailLabel}</label>
               <input type="email" name="email" value={formData.email} onChange={handleChange} required className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wide text-gray-500 mb-2">{c.phoneLabel}</label>
+              <label className={labelClass}>{c.phoneLabel}</label>
               <input type="tel" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wide text-gray-500 mb-2">{c.subjectLabel}</label>
+              <label className={labelClass}>{c.subjectLabel}</label>
               <select name="subject" value={formData.subject} onChange={handleChange} required className={inputClass}>
                 <option value="">{c.selectSubject}</option>
                 <option value="booking">{c.subjects.booking}</option>
@@ -111,13 +112,13 @@ export default function ContactPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs uppercase tracking-wide text-gray-500 mb-2">{c.messageLabel}</label>
+              <label className={labelClass}>{c.messageLabel}</label>
               <textarea name="message" value={formData.message} onChange={handleChange} required rows={5} className={`${inputClass} resize-none`} />
             </div>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 bg-navy text-white text-xs tracking-widest uppercase hover:bg-navy-light transition disabled:opacity-50"
+              className="px-8 py-3 bg-accent text-paper text-[15px] hover:opacity-85 transition-opacity disabled:opacity-50"
             >
               {isSubmitting ? c.sending : c.send}
             </button>
