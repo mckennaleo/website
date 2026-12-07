@@ -1,91 +1,98 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+// Quinn-style header: small bold name on the left, plain text links on the right.
+// It stays pinned to the top on every page. On the home page it starts transparent with white
+// text over the hero photo and turns solid once the hero has scrolled away.
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
+  const pathname = usePathname();
+
+  const onHome = pathname === "/";
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    if (!onHome) return;
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight - 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [onHome]);
+
+  const overHero = onHome && !pastHero;
 
   const navLinks = [
-    { href: "/bio", label: t.nav.bio },
-    { href: "/portfolio", label: t.nav.resume },
-    { href: "/gallery", label: t.nav.gallery },
-    { href: "/events", label: t.nav.events },
+    { href: "/about", label: t.nav.about },
+    { href: "/repertoire", label: t.nav.repertoire },
+    { href: "/recordings", label: t.nav.recordings },
+    { href: "/schedule", label: t.nav.schedule },
     { href: "/contact", label: t.nav.contact },
   ];
 
+  const tone = overHero ? "text-white" : "text-accent";
+  const position = onHome ? "fixed inset-x-0 top-0" : "sticky top-0";
+  const surface = overHero ? "bg-transparent" : "bg-paper/95 backdrop-blur";
+
   return (
-    <nav className="bg-navy text-white">
-      <div className="max-w-5xl mx-auto px-6 py-4">
-        <div className="flex justify-between items-center">
-          <Link href="/" className="font-serif text-xl tracking-wide text-white hover:text-gold-light transition">
-            Léo McKenna
-          </Link>
+    <header className={`${position} ${surface} ${tone} z-30 transition-colors duration-300`}>
+      <div className="px-gutter py-5 flex items-baseline justify-between gap-6">
+        <Link href="/" className="font-display font-bold uppercase tracking-[0.04em] text-[13px]">
+          Léo McKenna
+        </Link>
 
-          <div className="flex items-center gap-6">
-            {/* Desktop links */}
-            <div className="hidden md:flex gap-6 text-sm tracking-wide">
-              {navLinks.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="text-gray-300 hover:text-white transition uppercase text-xs tracking-widest"
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Language toggle */}
-            <div className="flex text-xs tracking-widest border border-gray-600 rounded overflow-hidden">
-              <button
-                onClick={() => setLang('en')}
-                className={`px-2 py-1 transition ${lang === 'en' ? 'bg-gold text-white' : 'text-gray-400 hover:text-white'}`}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => setLang('fr')}
-                className={`px-2 py-1 transition ${lang === 'fr' ? 'bg-gold text-white' : 'text-gray-400 hover:text-white'}`}
-              >
-                FR
-              </button>
-            </div>
-
-            {/* Mobile hamburger */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-1 text-gray-300 hover:text-white"
-              aria-label="Toggle menu"
+        <nav className="hidden md:flex items-baseline gap-6 text-[17px]">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`transition-opacity hover:opacity-60 ${pathname === l.href ? "underline underline-offset-4 decoration-1" : ""}`}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isOpen
-                  ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                }
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile menu */}
-        {isOpen && (
-          <div className="md:hidden mt-4 pb-2 flex flex-col gap-4 border-t border-gray-700 pt-4">
-            {navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setIsOpen(false)}
-                className="text-gray-300 hover:text-white transition uppercase text-xs tracking-widest"
+              {l.label}
+            </Link>
+          ))}
+          <span className="flex gap-2 text-[13px] ml-2">
+            {(["en", "fr"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => setLang(l)}
+                className={`uppercase transition-opacity ${lang === l ? "opacity-100" : "opacity-40 hover:opacity-80"}`}
               >
-                {l.label}
-              </Link>
+                {l}
+              </button>
             ))}
-          </div>
-        )}
+          </span>
+        </nav>
+
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-[17px]"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? "Close" : "Menu"}
+        </button>
       </div>
-    </nav>
+
+      {isOpen && (
+        <div className="md:hidden px-gutter pb-6 flex flex-col gap-3 text-2xl bg-inherit">
+          {navLinks.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setIsOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+          <span className="flex gap-4 text-base mt-2">
+            {(["en", "fr"] as const).map((l) => (
+              <button key={l} onClick={() => setLang(l)} className={`uppercase ${lang === l ? "" : "opacity-40"}`}>
+                {l}
+              </button>
+            ))}
+          </span>
+        </div>
+      )}
+    </header>
   );
 }

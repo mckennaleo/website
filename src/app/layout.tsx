@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Inter_Tight, EB_Garamond } from "next/font/google";
 import "@/app/globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+const display = Inter_Tight({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+});
+
+const label = EB_Garamond({
+  variable: "--font-label",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -18,10 +26,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className={geist.variable}>
+      <body className={`${display.variable} ${label.variable}`}>
         <Providers>
           <Navigation />
-          <main className="min-h-screen bg-cream">
+          <main className="min-h-screen">
             {children}
           </main>
           <Footer />
