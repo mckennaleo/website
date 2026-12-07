@@ -29,7 +29,7 @@ export default function RepertoirePage() {
   const r = t.repertoire;
 
   return (
-    <div className="px-gutter pt-16 pb-24">
+    <div className="px-gutter pt-8 md:pt-16 pb-24">
       <h1 className="label text-3xl">{r.title}</h1>
       <p className="text-[15px] opacity-60 mt-2">{r.mockNote}</p>
 

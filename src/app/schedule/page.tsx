@@ -11,7 +11,7 @@ export default function SchedulePage() {
   const s = t.schedule;
 
   return (
-    <div className="min-h-screen px-gutter pt-16 pb-24">
+    <div className="min-h-screen px-gutter pt-8 md:pt-16 pb-24">
       <div className="grid md:grid-cols-4 gap-[3vw]">
         {/* Photo column, 25% of the page */}
         <div className="self-start">
@@ -33,7 +33,7 @@ export default function SchedulePage() {
           {s.items.map((e) => (
             <li
               key={e.date + e.work}
-              className="grid grid-cols-[8rem_1fr] md:grid-cols-[11rem_1fr] gap-6 py-8 border-b border-accent/15 items-baseline"
+              className="grid md:grid-cols-[11rem_1fr] gap-2 md:gap-6 py-8 border-b border-accent/15 items-baseline"
             >
               <p className="text-[15px] leading-snug">
                 {e.date}

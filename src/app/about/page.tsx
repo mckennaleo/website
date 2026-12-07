@@ -8,7 +8,7 @@ export default function AboutPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="px-gutter pt-16 pb-24">
+    <div className="px-gutter pt-8 md:pt-16 pb-24">
       <div className="grid md:grid-cols-5 gap-[4vw] items-start">
         <div className="relative md:col-span-2 aspect-[3/4] overflow-hidden bg-band md:sticky md:top-24">
           <Image

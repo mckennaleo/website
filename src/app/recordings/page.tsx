@@ -10,7 +10,7 @@ export default function RecordingsPage() {
   const r = t.recordingsPage;
 
   return (
-    <div className="bg-band px-gutter pt-16 pb-24">
+    <div className="bg-band px-gutter pt-8 md:pt-16 pb-24">
       <h1 className="label text-3xl mb-12">{r.title}</h1>
 
       <ul className="grid md:grid-cols-2 gap-x-[2vw] gap-y-12">

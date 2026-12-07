@@ -55,7 +55,7 @@ export default function Home() {
       {/* Recordings on the secondary background. */}
       <section className="bg-band px-gutter py-24 md:py-32">
         <p className="label text-2xl mb-12">{t.home.recordings}</p>
-        <div className="grid md:grid-cols-2 gap-[2vw]">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-[2vw]">
           {recordings.slice(0, 2).map((v) => (
             <div key={v.id}>
               <YouTubeEmbed id={v.id} title={`${v.piece} — ${v.composer}`} />

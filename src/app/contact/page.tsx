@@ -46,7 +46,7 @@ export default function ContactPage() {
   const bodyText = "text-[clamp(1.15rem,1.6vw,1.5rem)] leading-[1.3] tracking-[-0.01em]";
 
   return (
-    <div className="px-gutter pt-16 pb-24">
+    <div className="px-gutter pt-8 md:pt-16 pb-24">
       <h1 className="label text-3xl mb-12">{c.title}</h1>
 
       <div className="grid md:grid-cols-5 gap-[4vw]">

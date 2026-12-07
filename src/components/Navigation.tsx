@@ -24,6 +24,18 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [onHome]);
 
+  // Scrolling closes the open mobile menu on every page. A small threshold keeps a
+  // tiny accidental nudge from closing it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const startY = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 10) setIsOpen(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isOpen]);
+
   const overHero = onHome && !pastHero;
 
   const navLinks = [
